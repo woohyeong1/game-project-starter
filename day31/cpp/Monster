@@ -1,0 +1,72 @@
+#include "Monster.h"
+#include <iostream>
+
+Monster::Monster(const std::string& monsterName, int startHp, int atk, int goldReward, const std::string& itemDrop)
+    : name(monsterName), hp(startHp), maxHp(startHp), attackPower(atk), rewardGold(goldReward), dropItem(itemDrop) {
+}
+
+void Monster::takeDamage(int damage) {
+    if (damage < 0) {
+        damage = 0;
+    }
+    hp -= damage;
+    if (hp < 0) {
+        hp = 0;
+    }
+    std::cout << name << "이(가) " << damage << "의 피해를 입었습니다! (남은 HP: " << hp << "/" << maxHp << ")" << std::endl;
+}
+
+bool Monster::isDead() const {
+    return hp <= 0;
+}
+
+std::string Monster::getName() const {
+    return name;
+}
+
+int Monster::getHp() const {
+    return hp;
+}
+
+int Monster::getAttackPower() const {
+    return attackPower;
+}
+
+int Monster::getRewardGold() const {
+    return rewardGold;
+}
+
+std::string Monster::getDropItem() const {
+    return dropItem;
+}
+
+// --- Slime ---
+Slime::Slime()
+    : Monster("야생슬라임", 50, 8, 60, "슬라임젤리") {
+}
+
+void Slime::performTurn() {
+    std::cout << "[" << name << "] 몸통 박치기! (" << attackPower << " 피해)" << std::endl;
+    hp += 3;
+    if (hp > maxHp) {
+        hp = maxHp;
+    }
+    std::cout << "[" << name << "] 점액 재생으로 HP 3 회복! (현재 HP: " << hp << "/" << maxHp << ")" << std::endl;
+}
+
+void Slime::reset() {
+    hp = maxHp;
+}
+
+// --- Goblin ---
+Goblin::Goblin()
+    : Monster("고블린약탈자", 80, 14, 110, "슬라임젤리") {
+}
+
+void Goblin::performTurn() {
+    std::cout << "[" << name << "] 단검 공격! (" << attackPower << " 피해)" << std::endl;
+}
+
+void Goblin::reset() {
+    hp = maxHp;
+}
