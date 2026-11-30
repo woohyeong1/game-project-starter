@@ -1,0 +1,45 @@
+#pragma once
+
+#include <string>
+
+class Monster {
+protected:
+    std::string name;
+    int hp;
+    int maxHp;
+    int attackPower;
+    int rewardGold;
+    std::string dropItem;
+
+public:
+    Monster(const std::string& monsterName, int startHp, int atk, int goldReward, const std::string& itemDrop);
+    virtual ~Monster() = default;
+
+    virtual void performTurn() = 0;
+    virtual void reset() = 0;
+
+    void takeDamage(int damage);
+    bool isDead() const;
+
+    std::string getName() const;
+    int getHp() const;
+    int getAttackPower() const;
+    int getRewardGold() const;
+    std::string getDropItem() const;
+};
+
+class Slime : public Monster {
+public:
+    Slime();
+
+    void performTurn() override;
+    void reset() override;
+};
+
+class Goblin : public Monster {
+public:
+    Goblin();
+
+    void performTurn() override;
+    void reset() override;
+};
